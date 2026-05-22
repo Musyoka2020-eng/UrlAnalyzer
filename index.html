@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Analyzer - Web Crawler Analysis Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <i class="fas fa-globe"></i>
+                <div class="logo-text">
+                    <h1>URL Analyzer</h1>
+                    <p class="tagline">Web Crawler Analysis Tool</p>
+                </div>
+            </div>
+            <nav class="nav-items">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#" class="nav-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Left Section: Form -->
+            <section class="form-panel">
+                <div class="card">
+                    <h2><i class="fas fa-link"></i> Analyze URL</h2>
+                    <form id="urlForm" method="post" class="form">
+                        <div class="form-group">
+                            <label for="urlInput">Enter URL:</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-globe input-icon"></i>
+                                <input 
+                                    type="url" 
+                                    id="urlInput" 
+                                    name="urlInput" 
+                                    placeholder="https://example.com" 
+                                    required
+                                    aria-label="URL to analyze"
+                                    aria-describedby="url-help"
+                                >
+                                <span class="input-status" id="urlStatus"></span>
+                            </div>
+                            <div class="help-text" id="url-help">Enter a complete URL starting with http:// or https://</div>
+                        </div>
+
+                        <!-- Example URLs -->
+                        <div class="examples-section">
+                            <label>Quick Examples:</label>
+                            <div class="examples-buttons">
+                                <button type="button" class="example-btn" data-url="https://example.com">
+                                    <i class="fas fa-mouse"></i> example.com
+                                </button>
+                                <button type="button" class="example-btn" data-url="https://google.com">
+                                    <i class="fas fa-mouse"></i> google.com
+                                </button>
+                                <button type="button" class="example-btn" data-url="https://github.com">
+                                    <i class="fas fa-mouse"></i> github.com
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options (Collapsible) -->
+                        <details class="advanced-options">
+                            <summary>
+                                <i class="fas fa-cog"></i> Advanced Options
+                            </summary>
+                            <div class="options-content">
+                                <div class="form-group">
+                                    <label for="timeoutInput">Timeout (seconds):</label>
+                                    <input type="number" id="timeoutInput" min="5" max="60" value="30" aria-label="Request timeout">
+                                </div>
+                                <div class="form-group">
+                                    <label for="methodSelect">Preferred Method:</label>
+                                    <select id="methodSelect" aria-label="Preferred fetch method">
+                                        <option value="">Auto (Fallback Chain)</option>
+                                        <option value="fetch">Node.js Fetch Only</option>
+                                        <option value="axios">Axios Only</option>
+                                        <option value="python">Python Only</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </details>
+
+                        <button type="submit" class="button button-primary" id="analyzeBtn">
+                            <i class="fas fa-search"></i> Analyze URL
+                        </button>
+                        <button type="reset" class="button button-secondary" id="clearBtn">
+                            <i class="fas fa-redo"></i> Clear
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Card -->
+                <div class="card info-card">
+                    <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                    <p>This tool analyzes URLs using a fallback chain:</p>
+                    <ol class="method-list">
+                        <li><strong>Fetch API:</strong> Node.js native fetch</li>
+                        <li><strong>Axios:</strong> Enhanced HTTP client</li>
+                        <li><strong>Python:</strong> Final fallback with requests library</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Right Section: Results -->
+            <section class="results-panel">
+                <div class="card">
+                    <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                    <div id="urlResult" class="results-content">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No URL analyzed yet.</p>
+                            <p class="empty-subtitle">Enter a URL on the left to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 URL Analyzer | A web crawler analysis tool</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
